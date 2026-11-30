@@ -11,7 +11,9 @@ import {
   buildLoyaltyStampSvg,
   buildStampStripSvg,
   buildCleanBrandStampSvg,
+  buildLogoStampSvg,
   GGS_CLEAN_STAMP,
+  GGS_LOGO_STAMP,
   stripExportPx,
   type StampInkId,
   type StampStripVariant,
@@ -82,6 +84,8 @@ export function GgsLoyaltyStamp() {
   );
 
   const cleanMarkup = useMemo(() => buildCleanBrandStampSvg(activeInk.hex), [activeInk.hex]);
+
+  const logoMarkup = useMemo(() => buildLogoStampSvg(activeInk.hex), [activeInk.hex]);
 
   const downloadBlob = (blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);
@@ -323,6 +327,31 @@ export function GgsLoyaltyStamp() {
             type="button"
             className="ggst-btn ggst-btn--secondary"
             onClick={() => downloadBlob(new Blob([cleanMarkup], { type: 'image/svg+xml;charset=utf-8' }), `ggs-beauty-stempel-bersih-40mm-${activeInk.id}.svg`)}
+          >
+            <FileCode2 className="h-4 w-4" aria-hidden="true" />
+            Download SVG · 40 mm
+          </button>
+        </div>
+      </section>
+
+      <section className="ggst-circle-details" aria-label="Stempel logo GGS Beauty untuk cetak">
+        <h3 className="ggst-circle-summary">Stempel logo GGS Beauty · Ø 4 cm (satu warna, siap cetak)</h3>
+        <div className="ggst-stage">
+          <div className="ggst-svg-wrap" dangerouslySetInnerHTML={{ __html: logoMarkup }} />
+        </div>
+        <div className="ggst-actions">
+          <button
+            type="button"
+            className="ggst-btn"
+            onClick={() => void exportPng(logoMarkup, GGS_LOGO_STAMP.exportPx, GGS_LOGO_STAMP.exportPx, `ggs-beauty-stempel-logo-40mm-600dpi-${activeInk.id}.png`)}
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download PNG · 600 DPI (4 cm)
+          </button>
+          <button
+            type="button"
+            className="ggst-btn ggst-btn--secondary"
+            onClick={() => downloadBlob(new Blob([logoMarkup], { type: 'image/svg+xml;charset=utf-8' }), `ggs-beauty-stempel-logo-40mm-${activeInk.id}.svg`)}
           >
             <FileCode2 className="h-4 w-4" aria-hidden="true" />
             Download SVG · 40 mm

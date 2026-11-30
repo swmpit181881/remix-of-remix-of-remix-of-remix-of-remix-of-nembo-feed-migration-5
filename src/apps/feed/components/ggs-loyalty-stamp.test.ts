@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildCleanBrandStampSvg,
+  buildLogoStampSvg,
+  GGS_LOGO_STAMP,
   GGS_LOYALTY_STAMP,
   GGS_BEAUTY_CARD,
   GGS_MEN_CARD,
@@ -163,5 +165,22 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
     const svg = buildCleanBrandStampSvg('#111111');
     expect(svg).toContain('width="40mm" height="40mm"');
     expect(svg).toContain('>GGS BEAUTY</textPath>');
+  });
+
+  it('keeps the logo stamp 40 mm and carries every word of the owner’s logo', () => {
+    expect(GGS_LOGO_STAMP.diameterMm).toBe(40);
+    expect(GGS_LOGO_STAMP.exportPx).toBe(945);
+    const svg = buildLogoStampSvg('#111111');
+    expect(svg).toContain('width="40mm" height="40mm"');
+    expect(svg).toContain('>GGS</text>');
+    expect(svg).toContain('>BEAUTY</text>');
+    expect(svg).toContain('>SALON &amp; SPA</text>');
+    expect(svg).toContain('GROOMING IS BETTER');
+  });
+
+  it('flattens the logo stamp to one ink colour with no gradient, bevel or sparkle', () => {
+    const svg = buildLogoStampSvg('#b81559');
+    expect(svg).not.toMatch(/linearGradient|radialGradient|<filter|<image|opacity=/i);
+    expect([...new Set(svg.match(/#[0-9a-fA-F]{6}/g) ?? [])]).toEqual(['#b81559']);
   });
 });

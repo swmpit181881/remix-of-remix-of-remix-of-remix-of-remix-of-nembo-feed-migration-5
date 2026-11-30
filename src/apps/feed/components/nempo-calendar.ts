@@ -54,3 +54,8 @@ export const CALENDAR_ZODIAC = [
   { name: 'Scorpio', symbol: '♏', range: '23 Okt – 21 Nov' },
   { name: 'Sagittarius', symbol: '♐', range: '22 Nov – 21 Des' },
 ] as const;
+
+/** Extra footnotes per month, shown under the holiday list. */
+export const CALENDAR_EXTRA_NOTES: Partial<Record<number, string>> = {
+  12: '*Libur Sekolah Semester Ganjil Desember–Januari 2027/2028',
+};

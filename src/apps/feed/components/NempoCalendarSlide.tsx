@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import chars from '@/assets/nempo-calendar/karakter-2027.png.asset.json';
 import newsPhoto from '@/assets/nempo-calendar/pengumuman-2027.jpg.asset.json';
 import { NempoFooter, NempoHeader } from './KalaMudaRecruitSlide';
-import { CALENDAR_HOLIDAYS, CALENDAR_MONTHS, CALENDAR_ZODIAC, calendarDays, calendarSlideMonth } from './nempo-calendar';
+import { CALENDAR_HOLIDAYS, CALENDAR_MONTHS, CALENDAR_ZODIAC, CALENDAR_EXTRA_NOTES, calendarDays, calendarSlideMonth } from './nempo-calendar';
 import './NempoCalendarSlide.css';
 
 const ZODIAC_ART = import.meta.glob<string>('@/assets/nempo-calendar/zodiak-*.png', { eager: true, import: 'default' });
@@ -48,6 +48,7 @@ export function NempoCalendarSlide({ slide, exportRef }: { slide: number; export
           </div>
           <div className="ncal-legend"><span><i />Libur nasional</span><span><i />Cuti bersama</span></div>
           <div className="ncal-notes">{holidays.length ? holidays.map(h => <p key={h.day} className={`ncal-note ${h.kind === 'leave' ? 'is-leave' : ''}`}><b>{h.day}</b>{h.label}</p>) : <p className="ncal-empty">Tidak ada libur nasional atau cuti bersama.</p>}</div>
+          {CALENDAR_EXTRA_NOTES[month] && <p className="ncal-extra">{CALENDAR_EXTRA_NOTES[month]}</p>}
           <p className="ncal-source">{source}</p>
         </div>
       </> : <>

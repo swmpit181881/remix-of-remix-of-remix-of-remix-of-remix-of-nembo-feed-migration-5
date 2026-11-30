@@ -42,7 +42,7 @@
 /* ---------- Cover (slide 65): cute calendar, character crew holding up the ministers' photo ---------- */
 .ncal-cover { color:var(--ncal-paper); }
 .ncal-cover-art { position:absolute; inset:0; width:1080px; height:1440px; object-fit:cover; object-position:center; z-index:1; }
-.ncal-cover-stats { position:absolute; top:176px; left:81px; right:81px; z-index:3; display:flex; align-items:center; justify-content:center; gap:18px; padding:11px 22px; border-radius:99px; background:var(--ncal-paper); color:var(--ncal-outline); font-size:19px; }
+.ncal-cover-stats { position:absolute; top:1218px; left:81px; right:81px; z-index:7; border:4px solid var(--ncal-outline); box-shadow:0 6px 0 color-mix(in srgb, #000 30%, transparent); display:flex; align-items:center; justify-content:center; gap:18px; padding:11px 22px; border-radius:99px; background:var(--ncal-paper); color:var(--ncal-outline); font-size:19px; }
 .ncal-cover-stats b { font-family:'Fredoka',sans-serif; font-size:30px; font-weight:700; color:var(--ncal-green); }
 .ncal-cover-stats i { width:1px; height:24px; background:color-mix(in srgb, var(--ncal-outline) 25%, transparent); }
 /* Sits exactly inside the blank print the character holds up in the artwork. */

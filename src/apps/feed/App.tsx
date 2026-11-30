@@ -3324,7 +3324,7 @@ function App() {
     const calendar = Number(new URLSearchParams(window.location.search).get('ncal'));
     if (CALENDAR_SLIDES.includes(calendar)) setCalendarCapture(calendar);
     const sharedSlide = Number(new URLSearchParams(window.location.search).get('slide'));
-    if (sharedSlide >= 65 && sharedSlide <= 77) setActiveSlide(sharedSlide as FeedSlide);
+    if (CALENDAR_SLIDES.includes(sharedSlide)) setActiveSlide(sharedSlide as FeedSlide);
   }, []);
   const isNempoFeed = activeFeed === 'nempo';
   const isHighQualityNempoStorySlide =

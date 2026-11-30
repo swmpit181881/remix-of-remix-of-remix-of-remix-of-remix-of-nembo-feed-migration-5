@@ -12,8 +12,9 @@ import slide74 from '@/assets/nempo-calendar/slide-74.png.asset.json';
 import slide75 from '@/assets/nempo-calendar/slide-75.png.asset.json';
 import slide76 from '@/assets/nempo-calendar/slide-76.png.asset.json';
 import slide77 from '@/assets/nempo-calendar/slide-77.png.asset.json';
+import slide78 from '@/assets/nempo-calendar/slide-78.png.asset.json';
 
-const DOWNLOADS: Record<number, string> = {65:slide65.url,66:slide66.url,67:slide67.url,68:slide68.url,69:slide69.url,70:slide70.url,71:slide71.url,72:slide72.url,73:slide73.url,74:slide74.url,75:slide75.url,76:slide76.url,77:slide77.url};
+const DOWNLOADS: Record<number, string> = {65:slide65.url,66:slide66.url,67:slide67.url,68:slide68.url,69:slide69.url,70:slide70.url,71:slide71.url,72:slide72.url,73:slide73.url,74:slide74.url,75:slide75.url,76:slide76.url,77:slide77.url,78:slide78.url};
 
 export function NempoCalendarDownload({ slide }: { slide: number }) {
   const src = DOWNLOADS[slide];

@@ -72,15 +72,15 @@
 .ncal-extra { margin:6px 0 0; padding:0 6px; font-family:'Fredoka',sans-serif; font-weight:600; font-size:20px; color:var(--ncal-outline); }
 .ncal-ctitle { top:200px; }
 .ncal-csub { position:absolute; top:330px; left:81px; width:600px; z-index:3; color:var(--ncal-paper); font-family:'Fredoka',sans-serif; font-weight:600; font-size:28px; line-height:1.25; }
-.ncal-cmascot { top:150px; }
-.ncal-ccard { top:450px; padding:26px 28px 28px; }
-.ncal-chead { font-family:'Fredoka',sans-serif; font-weight:700; font-size:34px; color:var(--ncal-outline); margin-bottom:14px!important; }
-.ncal-services { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.ncal-service { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:20px; background:color-mix(in srgb, var(--ncal-green) 10%, var(--ncal-paper)); border:3px solid color-mix(in srgb, var(--ncal-outline) 20%, transparent); }
+.ncal-cmascot { top:300px; width:340px; height:340px; z-index:3; }
+.ncal-ccard { top:470px; padding:30px 32px 34px; }
+.ncal-chead { font-family:'Fredoka',sans-serif; font-weight:700; font-size:34px; color:var(--ncal-outline); margin-bottom:18px!important; }
+.ncal-services { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.ncal-service { display:flex; gap:12px; align-items:flex-start; padding:17px 16px; border-radius:20px; background:color-mix(in srgb, var(--ncal-green) 10%, var(--ncal-paper)); border:3px solid color-mix(in srgb, var(--ncal-outline) 20%, transparent); }
 .ncal-service b { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--ncal-sun); color:var(--ncal-outline); font-family:'Fredoka',sans-serif; font-size:19px; border:3px solid var(--ncal-outline); }
 .ncal-service span { display:flex; flex-direction:column; font-size:17px; line-height:1.25; color:color-mix(in srgb, var(--ncal-ink) 80%, transparent); }
 .ncal-service strong { font-family:'Fredoka',sans-serif; font-size:23px; color:var(--ncal-ink); }
-.ncal-contacts { display:flex; gap:12px; margin-top:18px; }
+.ncal-contacts { display:flex; gap:12px; margin-top:24px; }
 .ncal-cp { flex:1; display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:20px; background:var(--ncal-outline); color:var(--ncal-paper); font-family:'Fredoka',sans-serif; font-weight:700; font-size:21px; }
 .ncal-cp.is-wa { background:var(--ncal-green); }
 .ncal-cp svg { flex:none; width:30px; height:30px; color:var(--ncal-sun); }

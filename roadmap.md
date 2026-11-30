@@ -58,3 +58,5 @@
 
 - [x] Slide 66–77: ilustrasi bertema zodiak di ruang bawah kalender, lalu ulang PNG unduhan.
 - [x] Ilustrasi bawah 66–77 sampai tepi bawah slide, tidak terpotong.
+
+- [x] Slide 78: kontak & layanan NEMPO — layout diperiksa, maskot dirapikan, PNG unduhan dibuat dan cocok dengan pratinjau.

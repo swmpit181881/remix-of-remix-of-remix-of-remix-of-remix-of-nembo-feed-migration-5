@@ -246,3 +246,31 @@ export function buildLoyaltyStampSvg(inkHex: string): string {
   <text x="225" y="346" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="${inkHex}">★ TERIMA KASIH ★</text>
 </svg>`;
 }
+
+/** Clean GGS Beauty brand stamp used to mark each Ø 45 mm card circle: Ø 40 mm, vector, 1 unit = 0.1 mm. */
+export const GGS_CLEAN_STAMP = { diameterMm: 40, exportPx: Math.round((40 / 25.4) * 600) } as const;
+
+export function buildCleanBrandStampSvg(inkHex: string): string {
+  const font = `font-family="'DM Sans', Arial, sans-serif"`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 400 400" role="img" aria-label="Stempel bersih GGS Beauty Ø 4 cm">
+  <defs>
+    <path id="ggsc-top" d="M 72,200 A 128,128 0 1,1 328,200" />
+    <path id="ggsc-bottom" d="M 58,200 A 142,142 0 0,0 342,200" />
+  </defs>
+  <circle cx="200" cy="200" r="194" fill="none" stroke="${inkHex}" stroke-width="7" />
+  <circle cx="200" cy="200" r="182" fill="none" stroke="${inkHex}" stroke-width="2" />
+  <circle cx="200" cy="200" r="104" fill="none" stroke="${inkHex}" stroke-width="2" />
+  <text ${font} font-size="34" font-weight="800" letter-spacing="7" fill="${inkHex}">
+    <textPath href="#ggsc-top" startOffset="50%" text-anchor="middle">GGS BEAUTY</textPath>
+  </text>
+  <text ${font} font-size="20" font-weight="700" letter-spacing="4" fill="${inkHex}">
+    <textPath href="#ggsc-bottom" startOffset="50%" text-anchor="middle">GROOMING IS BETTER</textPath>
+  </text>
+  <circle cx="62" cy="200" r="5" fill="${inkHex}" />
+  <circle cx="338" cy="200" r="5" fill="${inkHex}" />
+  <text x="200" y="215" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" letter-spacing="2" fill="${inkHex}">GGS</text>
+  <line x1="150" y1="236" x2="250" y2="236" stroke="${inkHex}" stroke-width="2" />
+  <text x="200" y="260" text-anchor="middle" ${font} font-size="14" font-weight="700" letter-spacing="3.5" fill="${inkHex}">GARUT</text>
+</svg>`;
+}

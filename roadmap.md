@@ -43,3 +43,4 @@
 - [x] Tambah kolom detail pemasukan: pelanggan, harga, diskon, jumlah bayar, keterangan.
 - [x] Tambah kolom No. WA pelanggan di daftar pemasukan.
 - [x] Kartu stempel: isian poin kosong di setiap stempel untuk diisi admin.
+- [x] Desain stempel GGS Beauty bersih Ø 4 cm dengan unduhan SVG/PNG.

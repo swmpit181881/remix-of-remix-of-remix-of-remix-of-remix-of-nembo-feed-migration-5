@@ -10,6 +10,8 @@ import {
   STAMP_SLOTS,
   buildLoyaltyStampSvg,
   buildStampStripSvg,
+  buildCleanBrandStampSvg,
+  GGS_CLEAN_STAMP,
   stripExportPx,
   type StampInkId,
   type StampStripVariant,
@@ -49,6 +51,8 @@ export function GgsLoyaltyStamp() {
     () => buildLoyaltyStampSvg(activeInk.hex),
     [activeInk.hex],
   );
+
+  const cleanMarkup = useMemo(() => buildCleanBrandStampSvg(activeInk.hex), [activeInk.hex]);
 
   const downloadBlob = (blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);
@@ -269,6 +273,31 @@ export function GgsLoyaltyStamp() {
           <span className="ggst-ruler-line" aria-hidden="true" />
         </div>
       </div>
+
+      <section className="ggst-circle-details" aria-label="Stempel GGS Beauty bersih">
+        <h3 className="ggst-circle-summary">Stempel GGS Beauty bersih · Ø 4 cm (untuk mengecap tiap bulatan)</h3>
+        <div className="ggst-stage">
+          <div className="ggst-svg-wrap" dangerouslySetInnerHTML={{ __html: cleanMarkup }} />
+        </div>
+        <div className="ggst-actions">
+          <button
+            type="button"
+            className="ggst-btn"
+            onClick={() => void exportPng(cleanMarkup, GGS_CLEAN_STAMP.exportPx, GGS_CLEAN_STAMP.exportPx, `ggs-beauty-stempel-bersih-40mm-600dpi-${activeInk.id}.png`)}
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download PNG · 600 DPI (4 cm)
+          </button>
+          <button
+            type="button"
+            className="ggst-btn ggst-btn--secondary"
+            onClick={() => downloadBlob(new Blob([cleanMarkup], { type: 'image/svg+xml;charset=utf-8' }), `ggs-beauty-stempel-bersih-40mm-${activeInk.id}.svg`)}
+          >
+            <FileCode2 className="h-4 w-4" aria-hidden="true" />
+            Download SVG · 40 mm
+          </button>
+        </div>
+      </section>
 
       <details className="ggst-circle-details">
         <summary className="ggst-circle-summary">

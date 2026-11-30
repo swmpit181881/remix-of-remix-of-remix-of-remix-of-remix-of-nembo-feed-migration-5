@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildCleanBrandStampSvg,
   GGS_LOYALTY_STAMP,
   GGS_BEAUTY_CARD,
   GGS_MEN_CARD,
@@ -155,5 +156,10 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
       const svg = buildStampStripSvg('#a51750', variant);
       expect(svg.match(/>POIN<\/text>/g)).toHaveLength(10);
     }
+  });
+  it('makes the clean GGS Beauty stamp 40 mm so it fits inside a 45 mm card circle', () => {
+    const svg = buildCleanBrandStampSvg('#111111');
+    expect(svg).toContain('width="40mm" height="40mm"');
+    expect(svg).toContain('>GGS BEAUTY</textPath>');
   });
 });

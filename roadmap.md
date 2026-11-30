@@ -60,3 +60,4 @@
 - [x] Ilustrasi bawah 66–77 sampai tepi bawah slide, tidak terpotong.
 
 - [x] Slide 78: kontak & layanan NEMPO — layout diperiksa, maskot dirapikan, PNG unduhan dibuat dan cocok dengan pratinjau.
+- [x] Slide 78: tampilkan karakter utuh di atas kartu layanan, periksa ponsel/komputer, dan perbarui PNG unduhan.

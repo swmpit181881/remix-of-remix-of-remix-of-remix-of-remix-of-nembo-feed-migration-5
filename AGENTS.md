@@ -44,3 +44,4 @@ use the editor.
 
 - GGS logo-stamp emblem geometry lives in a browser-safe vector-path module, consumed by the shared SVG builder for preview and downloads; why: preserve original interlocked letterforms without raster or font dependencies.
 - NEMPO calendar slides use one fixed-size artwork component and a browser-safe holiday data module, with prebuilt PNGs captured through the isolated calendar view; why: each monthly preview and download must share the same verified calendar geometry.
+- Slide 78's contact mascot uses a separate size and position above the services card; recapture its prebuilt PNG after layout changes so the full character remains visible in preview and download.

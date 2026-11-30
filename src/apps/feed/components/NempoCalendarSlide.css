@@ -72,7 +72,7 @@
 .ncal-extra { margin:6px 0 0; padding:0 6px; font-family:'Fredoka',sans-serif; font-weight:600; font-size:20px; color:var(--ncal-outline); }
 .ncal-ctitle { top:200px; }
 .ncal-csub { position:absolute; top:330px; left:81px; width:600px; z-index:3; color:var(--ncal-paper); font-family:'Fredoka',sans-serif; font-weight:600; font-size:28px; line-height:1.25; }
-.ncal-cmascot { top:300px; width:340px; height:340px; z-index:3; }
+.ncal-cmascot { top:180px; width:280px; height:280px; z-index:3; }
 .ncal-ccard { top:470px; padding:30px 32px 34px; }
 .ncal-chead { font-family:'Fredoka',sans-serif; font-weight:700; font-size:34px; color:var(--ncal-outline); margin-bottom:18px!important; }
 .ncal-services { display:grid; grid-template-columns:1fr 1fr; gap:16px; }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import chars from '@/assets/nempo-calendar/karakter-2027.png.asset.json';
 import newsPhoto from '@/assets/nempo-calendar/pengumuman-2027.jpg.asset.json';
 import { NempoFooter, NempoHeader } from './KalaMudaRecruitSlide';
-import { CALENDAR_HOLIDAYS, CALENDAR_MONTHS, CALENDAR_ZODIAC, CALENDAR_EXTRA_NOTES, calendarDays, calendarSlideMonth } from './nempo-calendar';
+import { FaWhatsapp, FaInstagram, FaGlobe } from 'react-icons/fa';
+import { CALENDAR_CONTACT_SLIDE, NEMPO_SERVICES, CALENDAR_HOLIDAYS, CALENDAR_MONTHS, CALENDAR_ZODIAC, CALENDAR_EXTRA_NOTES, calendarDays, calendarSlideMonth } from './nempo-calendar';
 import './NempoCalendarSlide.css';
 
 const ZODIAC_ART = import.meta.glob<string>('@/assets/nempo-calendar/zodiak-*.png', { eager: true, import: 'default' });
@@ -21,19 +22,33 @@ export function NempoCalendarSlide({ slide, exportRef }: { slide: number; export
     return () => observer.disconnect();
   }, []);
   const month = calendarSlideMonth(slide);
+  const contact = slide === CALENDAR_CONTACT_SLIDE;
   useEffect(() => {
     const url = new URL(window.location.href);
     if (url.searchParams.has('ncal')) return;
     url.searchParams.set('slide', String(slide));
     window.history.replaceState(null, '', url);
-    document.title = `${slide} — ${month ? CALENDAR_MONTHS[month - 1] : 'Kalender'} 2027 · NEMPO`;
-  }, [slide, month]);
+    document.title = `${slide} — ${contact ? 'Kontak & Layanan' : month ? CALENDAR_MONTHS[month - 1] + ' 2027' : 'Kalender 2027'} · NEMPO`;
+  }, [slide, month, contact]);
   const holidays = CALENDAR_HOLIDAYS.filter(h => h.month === month);
   const source = `Sumber: SKB 3 Menteri 2027 · Kemenko PMK${month === 3 || month === 5 ? ' · Hari raya Islam mengikuti keputusan Menag.' : ''}`;
   return <div ref={frame} className="ncal-frame">
-    <section ref={exportRef} className={`ncal-root kmt-root ${month ? 'ncal-month' : 'ncal-cover'}`} style={{ transform: `scale(${scale})` }} aria-label={month ? `Kalender ${CALENDAR_MONTHS[month - 1]} 2027` : 'Kalender libur nasional dan cuti bersama 2027'}>
-      <NempoHeader badge={month ? `KALENDER 2027 · ${String(month).padStart(2, '0')}` : 'KALENDER 2027'} />
-      {month ? <>
+    <section ref={exportRef} className={`ncal-root kmt-root ${month || contact ? 'ncal-month' : 'ncal-cover'}`} style={{ transform: `scale(${scale})` }} aria-label={contact ? 'Kontak dan layanan NEMPO Garut' : month ? `Kalender ${CALENDAR_MONTHS[month - 1]} 2027` : 'Kalender libur nasional dan cuti bersama 2027'}>
+      <NempoHeader badge={contact ? 'KONTAK & LAYANAN' : month ? `KALENDER 2027 · ${String(month).padStart(2, '0')}` : 'KALENDER 2027'} />
+      {contact ? <>
+        <div className="ncal-mtitle ncal-ctitle"><h2>Yuk, Ngobrol!</h2></div>
+        <p className="ncal-csub">Rencanakan acara &amp; kebutuhan digitalmu di 2027 bareng NEMPO Garut.</p>
+        <img className="ncal-mascot ncal-cmascot" src={zodiacArt(6)} alt="Karakter lucu NEMPO" width={1024} height={1024} />
+        <div className="ncal-card ncal-ccard">
+          <p className="ncal-chead">Layanan NEMPO</p>
+          <div className="ncal-services">{NEMPO_SERVICES.map((s, i) => <div key={s.name} className="ncal-service"><b>{String(i + 1).padStart(2, '0')}</b><span><strong>{s.name}</strong>{s.desc}</span></div>)}</div>
+          <div className="ncal-contacts">
+            <span className="ncal-cp is-wa"><FaWhatsapp aria-hidden="true" /><span><small>Contact person</small>0857 2498 1356</span></span>
+            <span className="ncal-cp"><FaGlobe aria-hidden="true" /><span><small>Website</small>nempogarut.com</span></span>
+            <span className="ncal-cp"><FaInstagram aria-hidden="true" /><span><small>Instagram</small>@nempo.id</span></span>
+          </div>
+        </div>
+      </> : month ? <>
         <div className="ncal-mtitle"><h2>{CALENDAR_MONTHS[month - 1]}</h2><span>2027</span></div>
         <p className="ncal-zodiac"><b>{CALENDAR_ZODIAC[month - 1]!.symbol}</b>Zodiak {CALENDAR_ZODIAC[month - 1]!.name}<i />{CALENDAR_ZODIAC[month - 1]!.range}</p>
         <img className="ncal-mascot" src={zodiacArt(month)} alt={`Maskot lucu zodiak ${CALENDAR_ZODIAC[month - 1]!.name}`} width={1024} height={1024} />

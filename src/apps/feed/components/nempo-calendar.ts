@@ -1,5 +1,7 @@
 export const CALENDAR_YEAR = 2027;
-export const CALENDAR_SLIDES = Array.from({ length: 13 }, (_, i) => 65 + i);
+export const CALENDAR_SLIDES = Array.from({ length: 14 }, (_, i) => 65 + i);
+/** Closing slide after December: contact person + NEMPO services. */
+export const CALENDAR_CONTACT_SLIDE = 78;
 export const CALENDAR_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'] as const;
 export const CALENDAR_SOURCE = 'https://www.kemenkopmk.go.id/pemerintah-tetapkan-18-hari-libur-nasional-dan-8-cuti-bersama-tahun-2027';
 export const CALENDAR_SKB = 'https://jdih.kemnaker.go.id/asset/data_puu/2026skb003.pdf';
@@ -59,3 +61,17 @@ export const CALENDAR_ZODIAC = [
 export const CALENDAR_EXTRA_NOTES: Partial<Record<number, string>> = {
   12: '*Libur Sekolah Semester Ganjil Desember–Januari 2027/2028',
 };
+
+/** Services listed on nempogarut.com, shown on the closing contact slide. */
+export const NEMPO_SERVICES = [
+  { name: 'Event Organizer', desc: 'Acara rapi dari konsep sampai pelaksanaan' },
+  { name: 'Wedding Organizer', desc: 'Hari bahagia dengan tim yang jaga detail' },
+  { name: 'Tour & Travel', desc: 'Perjalanan rombongan & gathering' },
+  { name: 'Sosmed Management', desc: 'Strategi konten biar brand konsisten' },
+  { name: 'Wedding Invitation', desc: 'Undangan digital yang personal' },
+  { name: 'Web Development', desc: 'Website responsif untuk bisnis' },
+  { name: 'Design Creative', desc: 'Visual kreatif sesuai karakter brand' },
+  { name: 'Talent Management', desc: 'Kembangkan talenta lokal Garut' },
+  { name: 'Business System', desc: 'Sistem digital operasional bisnis' },
+  { name: 'Momen Digital', desc: 'Year book & kenangan digital' },
+] as const;

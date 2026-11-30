@@ -3,10 +3,11 @@ import { CALENDAR_HOLIDAYS, CALENDAR_SLIDES, calendarDays, calendarSlideMonth } 
 
 describe('NEMPO calendar 2027', () => {
   it('starts the cover at slide 65 and ends December at 77', () => {
-    expect(CALENDAR_SLIDES).toEqual([65,66,67,68,69,70,71,72,73,74,75,76,77]);
+    expect(CALENDAR_SLIDES).toEqual([65,66,67,68,69,70,71,72,73,74,75,76,77,78]);
     expect(calendarSlideMonth(65)).toBeNull();
     expect(calendarSlideMonth(66)).toBe(1);
     expect(calendarSlideMonth(77)).toBe(12);
+    expect(calendarSlideMonth(78)).toBeNull();
   });
   it('places January 1 2027 on Friday and includes all 31 days', () => {
     const days = calendarDays(1);

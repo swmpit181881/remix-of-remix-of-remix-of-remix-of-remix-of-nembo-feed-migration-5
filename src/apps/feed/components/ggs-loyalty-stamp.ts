@@ -73,7 +73,7 @@ export const STAMP_STRIP = {
   gapMm: 3,
   marginMm: 5,
   bandMm: 25,
-  exportDpi: 300,
+  exportDpi: 450, // highest that stays under iPhone/iPad's ~16.7 MP canvas limit for the 487 × 80 mm strip
 } as const;
 
 /** 5 + 10×45 + 9×3 + 5 = 487 mm */

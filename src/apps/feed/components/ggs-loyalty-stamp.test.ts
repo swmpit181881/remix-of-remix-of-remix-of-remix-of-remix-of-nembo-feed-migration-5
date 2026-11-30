@@ -146,10 +146,12 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
     expect(GGS_BEAUTY_CARD.reward).toBe('GRATIS CREAMBATH');
   });
 
-  it('renders the strip at 300 DPI print resolution', () => {
-    expect(STAMP_STRIP.exportDpi).toBe(300);
-    expect(stripExportPx('plain')).toEqual({ width: 5752, height: 650 });
-    expect(stripExportPx('banded')).toEqual({ width: 5752, height: 945 });
+  it('renders the strip at 450 DPI, the sharpest size phones can export', () => {
+    expect(STAMP_STRIP.exportDpi).toBe(450);
+    const { width, height } = stripExportPx('banded');
+    expect(width * height).toBeLessThan(16_777_216);
+    expect(stripExportPx('plain')).toEqual({ width: 8628, height: 974 });
+    expect(stripExportPx('banded')).toEqual({ width: 8628, height: 1417 });
   });
   it('gives every stamp a blank POIN field for the admin, above the circle', () => {
     for (const variant of ['plain', 'banded'] as const) {

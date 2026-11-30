@@ -26,6 +26,35 @@ const STRIP_VARIANTS: readonly { id: StampStripVariant; label: string; note: str
   { id: 'banded', label: 'Dengan judul', note: 'Ada nama & hadiah di atas' },
 ];
 
+
+const FONT_CSS_URL = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&display=swap';
+let embeddedFontCss: Promise<string> | null = null;
+
+/** SVGs drawn through <img> cannot reach page web fonts, so DM Sans is inlined as data URIs for PNG export. */
+function loadEmbeddedFontCss(): Promise<string> {
+  embeddedFontCss ??= (async () => {
+    const css = await (await fetch(FONT_CSS_URL)).text();
+    const blocks = css.split('@font-face').slice(1).filter((b) => b.includes('U+0000-00FF'));
+    const out = await Promise.all(blocks.map(async (block) => {
+      const url = block.match(/url\((https:[^)]+)\)/)?.[1];
+      if (!url) return '';
+      const buf = await (await fetch(url)).arrayBuffer();
+      let bin = '';
+      const bytes = new Uint8Array(buf);
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      return '@font-face' + block.replace(url, `data:font/woff2;base64,${btoa(bin)}`);
+    }));
+    return out.join('\n');
+  })().catch(() => { embeddedFontCss = null; return ''; });
+  return embeddedFontCss;
+}
+
+async function withEmbeddedFonts(markup: string): Promise<string> {
+  const css = await loadEmbeddedFontCss();
+  if (!css) return markup;
+  return markup.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
+}
+
 export function GgsLoyaltyStamp() {
   const [audience, setAudience] = useState<StampCardAudience>('men');
   const [inkId, setInkId] = useState<StampInkId>('navy');
@@ -80,7 +109,7 @@ export function GgsLoyaltyStamp() {
   };
 
   const exportPng = async (markup: string, widthPx: number, heightPx: number, filename: string) => {
-    const svgBlob = new Blob([markup], { type: 'image/svg+xml;charset=utf-8' });
+    const svgBlob = new Blob([await withEmbeddedFonts(markup)], { type: 'image/svg+xml;charset=utf-8' });
     const svgUrl = URL.createObjectURL(svgBlob);
     try {
       const img = new Image();
@@ -95,6 +124,8 @@ export function GgsLoyaltyStamp() {
       canvas.height = heightPx;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Kanvas ekspor tidak tersedia.');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, widthPx, heightPx);
       ctx.drawImage(img, 0, 0, widthPx, heightPx);

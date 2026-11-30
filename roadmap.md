@@ -44,3 +44,6 @@
 - [x] Tambah kolom No. WA pelanggan di daftar pemasukan.
 - [x] Kartu stempel: isian poin kosong di setiap stempel untuk diisi admin.
 - [x] Desain stempel GGS Beauty bersih Ø 4 cm dengan unduhan SVG/PNG.
+- [x] Buat desain baru slide NEMPO 65–77: sampul dan kalender Januari–Desember 2027; gambar kiriman hanya referensi.
+- [x] Ambil foto sampul dari berita Kemenko PMK dan tanggal libur dari SKB resmi 2027.
+- [x] Periksa semua slide di ponsel/komputer, muat ulang nomor slide, serta kecocokan unduhan PNG 3240×4320.

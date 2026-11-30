@@ -1,0 +1,40 @@
+export const CALENDAR_YEAR = 2027;
+export const CALENDAR_SLIDES = Array.from({ length: 13 }, (_, i) => 65 + i);
+export const CALENDAR_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'] as const;
+export const CALENDAR_SOURCE = 'https://www.kemenkopmk.go.id/pemerintah-tetapkan-18-hari-libur-nasional-dan-8-cuti-bersama-tahun-2027';
+export const CALENDAR_SKB = 'https://jdih.kemnaker.go.id/asset/data_puu/2026skb003.pdf';
+export type CalendarHoliday = { month: number; day: number; label: string; kind: 'national' | 'leave' };
+export const CALENDAR_HOLIDAYS: readonly CalendarHoliday[] = [
+  { month: 1, day: 1, label: 'Tahun Baru 2027 Masehi', kind: 'national' },
+  { month: 1, day: 5, label: 'Isra Mikraj Nabi Muhammad SAW', kind: 'national' },
+  { month: 2, day: 5, label: 'Cuti bersama Imlek', kind: 'leave' },
+  { month: 2, day: 6, label: 'Tahun Baru Imlek 2578 Kongzili', kind: 'national' },
+  { month: 3, day: 8, label: 'Hari Suci Nyepi · Saka 1949', kind: 'national' },
+  { month: 3, day: 9, label: 'Cuti bersama Idulfitri', kind: 'leave' },
+  { month: 3, day: 10, label: 'Idulfitri 1448 H', kind: 'national' },
+  { month: 3, day: 11, label: 'Idulfitri 1448 H', kind: 'national' },
+  { month: 3, day: 12, label: 'Cuti bersama Idulfitri', kind: 'leave' },
+  { month: 3, day: 15, label: 'Cuti bersama Idulfitri', kind: 'leave' },
+  { month: 3, day: 25, label: 'Cuti bersama Wafat Yesus Kristus', kind: 'leave' },
+  { month: 3, day: 26, label: 'Wafat Yesus Kristus', kind: 'national' },
+  { month: 3, day: 28, label: 'Kebangkitan Yesus Kristus (Paskah)', kind: 'national' },
+  { month: 5, day: 1, label: 'Hari Buruh Internasional', kind: 'national' },
+  { month: 5, day: 6, label: 'Kenaikan Yesus Kristus', kind: 'national' },
+  { month: 5, day: 17, label: 'Iduladha 1448 H', kind: 'national' },
+  { month: 5, day: 18, label: 'Cuti bersama Iduladha', kind: 'leave' },
+  { month: 5, day: 19, label: 'Cuti bersama Waisak', kind: 'leave' },
+  { month: 5, day: 20, label: 'Hari Raya Waisak 2571 BE', kind: 'national' },
+  { month: 6, day: 1, label: 'Hari Lahir Pancasila', kind: 'national' },
+  { month: 6, day: 6, label: 'Tahun Baru Islam 1449 H', kind: 'national' },
+  { month: 8, day: 15, label: 'Maulid Nabi Muhammad SAW', kind: 'national' },
+  { month: 8, day: 17, label: 'Proklamasi Kemerdekaan RI', kind: 'national' },
+  { month: 12, day: 24, label: 'Cuti bersama Kelahiran Yesus Kristus', kind: 'leave' },
+  { month: 12, day: 25, label: 'Kelahiran Yesus Kristus', kind: 'national' },
+  { month: 12, day: 26, label: 'Isra Mikraj Nabi Muhammad SAW', kind: 'national' },
+];
+export function calendarDays(month: number) {
+  const offset = new Date(Date.UTC(CALENDAR_YEAR, month - 1, 1)).getUTCDay();
+  const count = new Date(Date.UTC(CALENDAR_YEAR, month, 0)).getUTCDate();
+  return Array.from({ length: 42 }, (_, i) => i >= offset && i < offset + count ? i - offset + 1 : null);
+}
+export function calendarSlideMonth(slide: number) { return slide >= 66 && slide <= 77 ? slide - 65 : null; }

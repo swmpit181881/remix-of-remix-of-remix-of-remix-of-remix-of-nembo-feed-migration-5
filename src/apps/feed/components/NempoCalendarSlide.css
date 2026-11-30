@@ -1,0 +1,48 @@
+.ncal-frame { width:100%; aspect-ratio:3/4; position:relative; overflow:hidden; }
+.ncal-root { width:1080px; height:1440px; position:absolute; transform-origin:top left; overflow:hidden; background:var(--ncal-paper); color:var(--ncal-ink); font-family:'DM Sans',sans-serif; }
+.ncal-root * { box-sizing:border-box; letter-spacing:0!important; }
+.ncal-root h2,.ncal-root p,.ncal-root figure { margin:0; }
+.ncal-header { height:150px; padding:40px 65px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--ncal-line); }
+.ncal-brand { display:flex; align-items:center; gap:18px; }
+.ncal-brand img { width:62px; height:62px; object-fit:contain; }
+.ncal-brand b { font-size:28px; display:block; }
+.ncal-brand small { font-size:18px; }
+.ncal-edition { font-size:22px; font-weight:700; }
+.ncal-heading { padding:38px 65px 20px; display:flex; align-items:baseline; justify-content:space-between; }
+.ncal-heading h2 { font-family:'Bricolage Grotesque',sans-serif; font-size:84px; line-height:1; font-weight:800; }
+.ncal-heading span { font-size:58px; color:var(--ncal-green); font-weight:800; }
+.ncal-grid { margin:0 65px; display:grid; grid-template-columns:repeat(7,1fr); }
+.ncal-weekday { height:48px; display:grid; place-items:center; border-bottom:2px solid var(--ncal-ink); font-size:20px; font-weight:700; }
+.ncal-day { height:70px; display:grid; place-items:center; border-bottom:1px solid var(--ncal-line); font-size:35px; font-weight:700; }
+.ncal-sunday { color:var(--ncal-red); }
+.ncal-national { color:var(--ncal-paper); background:var(--ncal-red); border:6px solid var(--ncal-paper); }
+.ncal-leave { color:var(--ncal-green); background:var(--ncal-leave); border:6px solid var(--ncal-paper); }
+.ncal-legend { display:flex; align-items:center; gap:28px; padding:16px 65px; font-size:18px; }
+.ncal-legend span { display:flex; align-items:center; gap:9px; }
+.ncal-legend i { width:15px; height:15px; background:var(--ncal-red); }
+.ncal-legend span:nth-child(2) i { background:var(--ncal-green); }
+.ncal-notes { padding:0 65px; display:grid; grid-template-columns:1fr 1fr; gap:7px 30px; }
+.ncal-note { display:flex; gap:10px; align-items:baseline; font-size:18px; line-height:1.2; }
+.ncal-note b { color:var(--ncal-red); min-width:24px; }
+.ncal-note.is-leave b { color:var(--ncal-green); }
+.ncal-empty { font-size:25px; font-weight:600; }
+.ncal-landscape { position:absolute; bottom:98px; left:0; width:1080px; height:340px; object-fit:cover; object-position:center 60%; }
+.ncal-landscape-caption { position:absolute; bottom:116px; left:65px; padding:8px 15px; background:var(--ncal-paper); color:var(--ncal-green); font-size:18px; }
+.ncal-footer { position:absolute; bottom:0; left:0; right:0; height:98px; padding:20px 65px; background:var(--ncal-green); color:var(--ncal-paper); display:flex; justify-content:space-between; align-items:center; }
+.ncal-footer b { font-size:25px; display:block; }
+.ncal-footer small { font-size:15px; display:block; margin-top:5px; }
+.ncal-footer span { font-size:20px; font-weight:700; }
+.ncal-cover { background:var(--ncal-green); color:var(--ncal-paper); }
+.ncal-cover .ncal-header { border-color:var(--ncal-cover-line); }
+.ncal-cover-label { position:absolute; top:194px; left:65px; font-size:25px; color:var(--ncal-yellow); font-weight:700; }
+.ncal-cover h2 { position:absolute; top:235px; left:65px; font-family:'Bricolage Grotesque',sans-serif; font-size:112px; line-height:1; }
+.ncal-cover h2 span { display:block; font-size:155px; color:var(--ncal-yellow); }
+.ncal-cover-subtitle { position:absolute; top:520px; left:65px; font-size:32px; line-height:1.25; }
+.ncal-news { position:absolute; left:65px; top:625px; width:950px; }
+.ncal-news img { width:950px; height:440px; object-fit:cover; display:block; }
+.ncal-news figcaption { margin-top:9px; font-size:15px; color:var(--ncal-cover-soft); }
+.ncal-summary { position:absolute; left:65px; right:65px; top:1130px; display:flex; gap:45px; }
+.ncal-summary p { display:flex; align-items:center; gap:16px; font-size:25px; }
+.ncal-summary b { font-size:65px; color:var(--ncal-yellow); }
+.ncal-cover-cta { position:absolute; top:1260px; left:65px; font-size:24px; }
+.ncal-cover .ncal-footer { border-top:1px solid var(--ncal-cover-line); }

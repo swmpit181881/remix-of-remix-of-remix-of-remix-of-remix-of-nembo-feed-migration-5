@@ -43,3 +43,4 @@ use the editor.
 - GGS print forms can be A4 landscape by setting GGS_LANDSCAPE=1 before importing ggs_doc (as build_pemasukan.py does); the route's image width/height must then be swapped; why: the shared header/footer reads page size from ggs_doc.
 
 - GGS logo-stamp emblem geometry lives in a browser-safe vector-path module, consumed by the shared SVG builder for preview and downloads; why: preserve original interlocked letterforms without raster or font dependencies.
+- NEMPO calendar slides use one fixed-size artwork component and a browser-safe holiday data module, with prebuilt PNGs captured through the isolated calendar view; why: each monthly preview and download must share the same verified calendar geometry.

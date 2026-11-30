@@ -763,6 +763,17 @@
   --kmr-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #022038 40%, transparent), 0 .4cqw 1.2cqw color-mix(in srgb, #022038 24%, transparent);
   --kmr-sheen: linear-gradient(105deg, transparent 30%, color-mix(in srgb, #ffffff 55%, transparent) 50%, transparent 70%);
 }
+.ncal-root {
+  --ncal-paper: oklch(0.985 0.008 150);
+  --ncal-ink: oklch(0.25 0.025 165);
+  --ncal-green: oklch(0.38 0.075 168);
+  --ncal-red: oklch(0.57 0.19 28);
+  --ncal-yellow: oklch(0.91 0.16 94);
+  --ncal-leave: oklch(0.89 0.075 160);
+  --ncal-line: oklch(0.87 0.017 160);
+  --ncal-cover-line: oklch(0.55 0.055 168);
+  --ncal-cover-soft: oklch(0.85 0.025 160);
+}
 /* Nempo Feed slide 35: designed backdrop + Nempo header/footer. */
 .kmt-root {
   --kmt-bg: radial-gradient(circle at 50% 58%, #1a7fd6 0%, #0b4f93 42%, #062f4d 100%);

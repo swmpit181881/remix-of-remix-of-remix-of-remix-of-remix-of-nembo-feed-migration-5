@@ -47,3 +47,9 @@
 - [x] Buat desain baru slide NEMPO 65–77: sampul dan kalender Januari–Desember 2027; gambar kiriman hanya referensi.
 - [x] Ambil foto sampul dari berita Kemenko PMK dan tanggal libur dari SKB resmi 2027.
 - [x] Periksa semua slide di ponsel/komputer, muat ulang nomor slide, serta kecocokan unduhan PNG 3240×4320.
+
+- [x] Slide kalender 65-77: pakai header/footer persis seperti slide 64, lalu ulang semua PNG unduhan.
+- [x] Sampul kalender (slide 65) dibuat lebih profesional dan menarik, header/footer slide 64 tetap utuh.
+- [x] Judul sampul kalender dibuat lebih hidup, tidak kaku.
+- [x] Sampul kalender dibuat seperti contoh kiriman: gaya kalender lucu dengan karakter AI yang keren.
+- [x] Sampul kalender: foto menteri tetap ada, digambarkan karakter kartun memegang foto tersebut.

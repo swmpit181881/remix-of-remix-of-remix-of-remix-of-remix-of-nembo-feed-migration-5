@@ -767,12 +767,20 @@
   --ncal-paper: oklch(0.985 0.008 150);
   --ncal-ink: oklch(0.25 0.025 165);
   --ncal-green: oklch(0.38 0.075 168);
+  --ncal-green-lift: oklch(0.46 0.08 168);
+  --ncal-deep: oklch(0.22 0.05 168);
+  --ncal-gold: oklch(0.86 0.11 92);
+  --ncal-panel: color-mix(in srgb, #ffffff 7%, transparent);
+  --ncal-hair: color-mix(in srgb, #ffffff 18%, transparent);
+  --ncal-stage: #12462a;
+  --ncal-outline: #0a2416;
+  --ncal-sun: #ffdd00;
   --ncal-red: oklch(0.57 0.19 28);
   --ncal-yellow: oklch(0.91 0.16 94);
   --ncal-leave: oklch(0.89 0.075 160);
   --ncal-line: oklch(0.87 0.017 160);
   --ncal-cover-line: oklch(0.55 0.055 168);
-  --ncal-cover-soft: oklch(0.85 0.025 160);
+  --ncal-cover-soft: oklch(0.90 0.03 160);
 }
 /* Nempo Feed slide 35: designed backdrop + Nempo header/footer. */
 .kmt-root {

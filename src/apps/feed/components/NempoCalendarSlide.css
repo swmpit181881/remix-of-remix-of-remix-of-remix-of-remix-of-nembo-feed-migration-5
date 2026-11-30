@@ -46,7 +46,7 @@
 .ncal-cover-stats b { font-family:'Fredoka',sans-serif; font-size:30px; font-weight:700; color:var(--ncal-green); }
 .ncal-cover-stats i { width:1px; height:24px; background:color-mix(in srgb, var(--ncal-outline) 25%, transparent); }
 /* Sits exactly inside the blank print the character holds up in the artwork. */
-.ncal-cover-print { position:absolute; left:368px; top:318px; width:400px; z-index:4; transform:rotate(-2.5deg); }
+.ncal-cover-print { position:absolute; left:368px; top:258px; width:400px; z-index:4; transform:rotate(-2.5deg); }
 .ncal-cover-print-photo { display:block; width:100%; height:auto; }
 .ncal-cover-print-cap { margin-top:12px; text-align:center; font-size:17px; font-weight:700; color:var(--ncal-outline); }
 .ncal-cover-title { position:absolute; top:620px; left:81px; right:81px; z-index:3; display:flex; align-items:flex-start; justify-content:space-between; transform:rotate(-0.5deg); transform-origin:left top; }

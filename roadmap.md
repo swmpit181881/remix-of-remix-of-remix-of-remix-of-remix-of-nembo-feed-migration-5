@@ -56,4 +56,5 @@
 - [x] Slide 66–77: desain lucu seperti sampul 65, tema zodiak per bulan, lalu ulang PNG unduhan.
 - [x] Maskot zodiak 66–77 pakai gaya ilustrasi karakter yang sama dengan sampul 65.
 
-- [ ] Slide 66–77: ilustrasi bertema zodiak di ruang bawah kalender, lalu ulang PNG unduhan.
+- [x] Slide 66–77: ilustrasi bertema zodiak di ruang bawah kalender, lalu ulang PNG unduhan.
+- [x] Ilustrasi bawah 66–77 sampai tepi bawah slide, tidak terpotong.

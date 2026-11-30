@@ -6,6 +6,8 @@ import { CALENDAR_HOLIDAYS, CALENDAR_MONTHS, CALENDAR_ZODIAC, calendarDays, cale
 import './NempoCalendarSlide.css';
 
 const ZODIAC_ART = import.meta.glob<string>('@/assets/nempo-calendar/zodiak-*.png', { eager: true, import: 'default' });
+const ZODIAC_SCENE = import.meta.glob<string>('@/assets/nempo-calendar/zodiak-scene-*.jpg', { eager: true, import: 'default' });
+const zodiacScene = (month: number) => ZODIAC_SCENE[`/src/assets/nempo-calendar/zodiak-scene-${String(month).padStart(2, '0')}.jpg`];
 const zodiacArt = (month: number) => ZODIAC_ART[`/src/assets/nempo-calendar/zodiak-${String(month).padStart(2, '0')}.png`];
 
 export function NempoCalendarSlide({ slide, exportRef }: { slide: number; exportRef?: RefObject<HTMLElement | null> }) {
@@ -35,6 +37,7 @@ export function NempoCalendarSlide({ slide, exportRef }: { slide: number; export
         <div className="ncal-mtitle"><h2>{CALENDAR_MONTHS[month - 1]}</h2><span>2027</span></div>
         <p className="ncal-zodiac"><b>{CALENDAR_ZODIAC[month - 1]!.symbol}</b>Zodiak {CALENDAR_ZODIAC[month - 1]!.name}<i />{CALENDAR_ZODIAC[month - 1]!.range}</p>
         <img className="ncal-mascot" src={zodiacArt(month)} alt={`Maskot lucu zodiak ${CALENDAR_ZODIAC[month - 1]!.name}`} width={1024} height={1024} />
+        <img className="ncal-scene" src={zodiacScene(month)} alt={`Ilustrasi pemandangan lucu bertema zodiak ${CALENDAR_ZODIAC[month - 1]!.name}`} width={1920} height={640} />
         <div className="ncal-card">
           <div className="ncal-grid">
             {['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'].map((d, i) => <div key={d} className={`ncal-weekday ${i === 0 ? 'ncal-sunday' : ''}`}>{d}</div>)}

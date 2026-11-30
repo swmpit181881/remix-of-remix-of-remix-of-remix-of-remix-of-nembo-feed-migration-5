@@ -68,3 +68,4 @@
 .ncal-card .ncal-weekday { font-family:'Fredoka',sans-serif; font-size:22px; }
 .ncal-card .ncal-day { font-family:'Fredoka',sans-serif; font-weight:600; border-radius:18px; }
 .ncal-card .ncal-legend,.ncal-card .ncal-notes,.ncal-card .ncal-source { padding-left:6px; padding-right:6px; }
+.ncal-scene { position:absolute; left:0; right:0; top:900px; width:1080px; height:540px; object-fit:cover; object-position:center bottom; z-index:1; mask-image:linear-gradient(to bottom, transparent 0, #000 90px); }

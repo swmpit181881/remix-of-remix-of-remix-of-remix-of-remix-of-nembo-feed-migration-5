@@ -151,6 +151,8 @@ export function buildStampStripSvg(inkHex: string, variant: StampStripVariant = 
     <rect x="${cell.offsetX - 3.2}" y="${stripStampLabelY(variant) - 2.9}" width="6.4" height="3.4" rx="1.7" fill="${inkHex}"/>` : ''}
     <circle cx="${cell.offsetX}" cy="${cy}" r="22.25" fill="none" stroke="${inkHex}" stroke-width="0.5"/>
     <text x="${cell.offsetX}" y="${stripStampLabelY(variant)}" text-anchor="middle" font-family="'DM Sans', Arial, sans-serif" font-size="2.5" font-weight="800" fill="${variant === 'banded' ? '#ffffff' : inkHex}">${cell.number}</text>
+    <text x="${cell.offsetX + 5}" y="${stripStampLabelY(variant)}" font-family="'DM Sans', Arial, sans-serif" font-size="2.2" font-weight="800" letter-spacing="0.2" fill="${inkHex}">POIN</text>
+    <line x1="${cell.offsetX + 11.6}" y1="${stripStampLabelY(variant) + 0.3}" x2="${cell.offsetX + 21}" y2="${stripStampLabelY(variant) + 0.3}" stroke="${inkHex}" stroke-width="0.25"/>
   </g>`).join('\n  ');
 
   const band =

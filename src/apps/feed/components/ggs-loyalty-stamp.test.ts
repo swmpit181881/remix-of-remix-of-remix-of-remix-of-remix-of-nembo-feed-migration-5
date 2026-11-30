@@ -150,4 +150,10 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
     expect(stripExportPx('plain')).toEqual({ width: 5752, height: 650 });
     expect(stripExportPx('banded')).toEqual({ width: 5752, height: 945 });
   });
+  it('gives every stamp a blank POIN field for the admin, above the circle', () => {
+    for (const variant of ['plain', 'banded'] as const) {
+      const svg = buildStampStripSvg('#a51750', variant);
+      expect(svg.match(/>POIN<\/text>/g)).toHaveLength(10);
+    }
+  });
 });

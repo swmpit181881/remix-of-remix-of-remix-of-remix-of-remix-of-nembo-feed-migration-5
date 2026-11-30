@@ -1,3 +1,4 @@
+import { GGS_LOGO_EMBLEM_PATH } from './ggs-logo-stamp-path';
 import hairSilhouette from '@/assets/ggs-beauty-woman-hair-silhouette.png?inline';
 import menHairSilhouette from '@/assets/ggs-men-hair-profile-gold.png?inline';
 
@@ -276,59 +277,25 @@ export function buildCleanBrandStampSvg(inkHex: string): string {
 }
 
 /**
- * Stamp-ready version of the owner's GGS Beauty logo: same composition (scissors over a
- * roof, two crowns, GGS monogram, BEAUTY, SALON & SPA, diamond divider, curved motto) but
+ * Stamp-ready version of the owner's GGS Beauty logo: original emblem outlines (scissors over a
+ * roof, two distinct crowns and interlocked GGS), with BEAUTY, SALON & SPA and a straight motto but
  * flattened to one ink colour with no gradients, bevels or sparkles, so a rubber-stamp
  * maker can cut it. Ø 40 mm, 1 unit = 0.1 mm.
  */
 export const GGS_LOGO_STAMP = { diameterMm: 40, exportPx: Math.round((40 / 25.4) * 600) } as const;
 
 export function buildLogoStampSvg(inkHex: string): string {
-  const font = `font-family="'DM Sans', Arial, sans-serif"`;
-  const serif = `font-family="Georgia, 'Times New Roman', serif"`;
-
-  const crown = (cx: number, baseY: number) => `
-    <path d="M ${cx - 15} ${baseY} L ${cx - 15} ${baseY - 12} L ${cx - 7} ${baseY - 6} L ${cx} ${baseY - 18} L ${cx + 7} ${baseY - 6} L ${cx + 15} ${baseY - 12} L ${cx + 15} ${baseY} Z" fill="${inkHex}" />
-    <rect x="${cx - 15}" y="${baseY}" width="30" height="4.5" fill="${inkHex}" />
-    <circle cx="${cx - 15}" cy="${baseY - 14}" r="2" fill="${inkHex}" />
-    <circle cx="${cx}" cy="${baseY - 20}" r="2" fill="${inkHex}" />
-    <circle cx="${cx + 15}" cy="${baseY - 14}" r="2" fill="${inkHex}" />`;
-
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 400 400" role="img" aria-label="Stempel logo GGS Beauty Salon and Spa satu warna, diameter 4 cm">
-  <defs>
-    <path id="ggsl-bottom" d="M 48,200 A 152,152 0 0,0 352,200" />
-  </defs>
-
-  <circle cx="200" cy="200" r="194" fill="none" stroke="${inkHex}" stroke-width="7" />
+  <circle cx="200" cy="200" r="193" fill="none" stroke="${inkHex}" stroke-width="8" />
   <circle cx="200" cy="200" r="182" fill="none" stroke="${inkHex}" stroke-width="2" />
-
-  <g fill="none" stroke="${inkHex}" stroke-width="3.6" stroke-linecap="round">
-    <circle cx="184" cy="64" r="8.5" />
-    <circle cx="216" cy="64" r="8.5" />
+  <g transform="translate(70 30) scale(0.515)" fill="${inkHex}">
+    <path d="${GGS_LOGO_EMBLEM_PATH}" fill-rule="evenodd"><title>GGS</title></path>
   </g>
-  <g stroke="${inkHex}" stroke-width="4.2" stroke-linecap="round">
-    <line x1="184" y1="72" x2="216" y2="104" />
-    <line x1="216" y1="72" x2="184" y2="104" />
-  </g>
-  <circle cx="200" cy="88" r="2.8" fill="${inkHex}" />
-
-  <path d="M 154 132 L 200 108 L 246 132" fill="none" stroke="${inkHex}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 163 140 L 200 121 L 237 140" fill="none" stroke="${inkHex}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-
-  ${crown(171, 166)}
-  ${crown(229, 166)}
-
-  <text x="200" y="232" text-anchor="middle" ${serif} font-size="62" font-weight="700" letter-spacing="1" fill="${inkHex}">GGS</text>
-  <text x="200" y="272" text-anchor="middle" ${serif} font-size="38" font-weight="700" letter-spacing="3.5" fill="${inkHex}">BEAUTY</text>
-  <text x="200" y="292" text-anchor="middle" ${font} font-size="14.5" font-weight="700" letter-spacing="3.2" fill="${inkHex}">SALON &amp; SPA</text>
-
-  <line x1="128" y1="303" x2="186" y2="303" stroke="${inkHex}" stroke-width="1.8" />
-  <line x1="214" y1="303" x2="272" y2="303" stroke="${inkHex}" stroke-width="1.8" />
-  <path d="M 200 297 L 206 303 L 200 309 L 194 303 Z" fill="${inkHex}" />
-
-  <text ${font} font-size="16.5" font-weight="700" letter-spacing="2.6" fill="${inkHex}">
-    <textPath href="#ggsl-bottom" startOffset="50%" text-anchor="middle">GROOMING IS BETTER</textPath>
-  </text>
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="700" fill="${inkHex}">BEAUTY</text>
+  <text x="200" y="305" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="${inkHex}">SALON &amp; SPA</text>
+  <path d="M 91 317 H 190 M 210 317 H 309" fill="none" stroke="${inkHex}" stroke-width="2" />
+  <path d="M 200 312 L 205 317 L 200 322 L 195 317 Z" fill="${inkHex}" />
+  <text x="200" y="337" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="${inkHex}">GROOMING IS BETTER</text>
 </svg>`;
 }

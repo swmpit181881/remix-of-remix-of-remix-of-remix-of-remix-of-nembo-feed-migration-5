@@ -172,7 +172,7 @@ describe('GGS long strip of paper carrying ten Ø 45 mm round stamps', () => {
     expect(GGS_LOGO_STAMP.exportPx).toBe(945);
     const svg = buildLogoStampSvg('#111111');
     expect(svg).toContain('width="40mm" height="40mm"');
-    expect(svg).toContain('>GGS</text>');
+    expect(svg).toContain('<title>GGS</title>');
     expect(svg).toContain('>BEAUTY</text>');
     expect(svg).toContain('>SALON &amp; SPA</text>');
     expect(svg).toContain('GROOMING IS BETTER');

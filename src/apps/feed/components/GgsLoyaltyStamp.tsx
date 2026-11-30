@@ -340,22 +340,22 @@ export function GgsLoyaltyStamp() {
           <div className="ggst-svg-wrap" dangerouslySetInnerHTML={{ __html: logoMarkup }} />
         </div>
         <div className="ggst-actions">
-          <button
+          <Button variant="unstyled" size="unstyled"
             type="button"
             className="ggst-btn"
             onClick={() => void exportPng(logoMarkup, GGS_LOGO_STAMP.exportPx, GGS_LOGO_STAMP.exportPx, `ggs-beauty-stempel-logo-40mm-600dpi-${activeInk.id}.png`)}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download PNG · 600 DPI (4 cm)
-          </button>
-          <button
+          </Button>
+          <Button variant="unstyled" size="unstyled"
             type="button"
             className="ggst-btn ggst-btn--secondary"
             onClick={() => downloadBlob(new Blob([logoMarkup], { type: 'image/svg+xml;charset=utf-8' }), `ggs-beauty-stempel-logo-40mm-${activeInk.id}.svg`)}
           >
             <FileCode2 className="h-4 w-4" aria-hidden="true" />
             Download SVG · 40 mm
-          </button>
+          </Button>
         </div>
       </section>
 

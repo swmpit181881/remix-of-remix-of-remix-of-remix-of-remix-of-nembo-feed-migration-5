@@ -1,11 +1,11 @@
 {
-  "asset_id": "aeadf120-cecb-4907-97ec-013276059fb5",
-  "content_type": "image/png",
-  "created_at": "2026-11-30T22:02:23Z",
-  "original_filename": "nempo-feed-67-kalender-2027.png",
+  "version": 1,
+  "asset_id": "6f7ef4c6-c5fa-4647-a00c-a479d6000ee6",
   "project_id": "403684e5-8a75-45d0-94e2-687948089db2",
-  "r2_key": "a/v1/403684e5-8a75-45d0-94e2-687948089db2/aeadf120-cecb-4907-97ec-013276059fb5/nempo-feed-67-kalender-2027.png",
-  "size": 4967683,
-  "url": "/__l5e/assets-v1/aeadf120-cecb-4907-97ec-013276059fb5/nempo-feed-67-kalender-2027.png",
-  "version": 1
+  "url": "/__l5e/assets-v1/6f7ef4c6-c5fa-4647-a00c-a479d6000ee6/nempo-feed-67-kalender-2027.png",
+  "r2_key": "a/v1/403684e5-8a75-45d0-94e2-687948089db2/6f7ef4c6-c5fa-4647-a00c-a479d6000ee6/nempo-feed-67-kalender-2027.png",
+  "original_filename": "nempo-feed-67-kalender-2027.png",
+  "size": 926408,
+  "content_type": "image/png",
+  "created_at": "2026-11-30T22:18:22Z"
 }

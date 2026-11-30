@@ -53,3 +53,5 @@
 - [x] Judul sampul kalender dibuat lebih hidup, tidak kaku.
 - [x] Sampul kalender dibuat seperti contoh kiriman: gaya kalender lucu dengan karakter AI yang keren.
 - [x] Sampul kalender: foto menteri tetap ada, digambarkan karakter kartun memegang foto tersebut.
+- [x] Slide 66–77: desain lucu seperti sampul 65, tema zodiak per bulan, lalu ulang PNG unduhan.
+- [x] Maskot zodiak 66–77 pakai gaya ilustrasi karakter yang sama dengan sampul 65.

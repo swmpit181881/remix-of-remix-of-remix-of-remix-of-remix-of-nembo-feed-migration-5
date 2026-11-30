@@ -52,3 +52,19 @@
 .ncal-cover-title { position:absolute; top:620px; left:81px; right:81px; z-index:3; display:flex; align-items:flex-start; justify-content:space-between; transform:rotate(-0.5deg); transform-origin:left top; }
 .ncal-cover-title em { font-family:'Fredoka',sans-serif; font-style:normal; font-weight:700; font-size:100px; line-height:1; color:var(--ncal-paper); -webkit-text-stroke:11px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 9px 0 color-mix(in srgb, #000 30%, transparent)); }
 .ncal-cover-title span { font-family:'Fredoka',sans-serif; font-weight:700; font-size:78px; line-height:1; color:var(--ncal-sun); -webkit-text-stroke:9px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 7px 0 color-mix(in srgb, #000 30%, transparent)); }
+
+/* ---------- Month slides (66–77): cute zodiac style matching the cover ---------- */
+.ncal-root.kmt-root.ncal-month { background:var(--ncal-stage); }
+.ncal-root.ncal-month .kmt-header { --kmt-text: var(--ncal-paper); --kmt-gold: var(--ncal-sun); }
+.ncal-mtitle { position:absolute; top:190px; left:81px; z-index:3; display:flex; align-items:baseline; gap:22px; transform:rotate(-1.5deg); transform-origin:left top; }
+.ncal-mtitle h2 { font-family:'Fredoka',sans-serif; font-weight:700; font-size:104px; line-height:1; color:var(--ncal-paper); -webkit-text-stroke:11px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 9px 0 color-mix(in srgb, #000 30%, transparent)); }
+.ncal-mtitle span { font-family:'Fredoka',sans-serif; font-weight:700; font-size:66px; line-height:1; color:var(--ncal-sun); -webkit-text-stroke:8px var(--ncal-outline); paint-order:stroke fill; filter:drop-shadow(0 6px 0 color-mix(in srgb, #000 30%, transparent)); }
+.ncal-zodiac { position:absolute; top:326px; left:81px; z-index:3; display:flex; align-items:center; gap:12px; padding:9px 22px; border-radius:99px; background:var(--ncal-sun); color:var(--ncal-outline); border:4px solid var(--ncal-outline); font-size:22px; font-weight:700; }
+.ncal-zodiac b { font-size:28px; line-height:1; }
+.ncal-zodiac i { width:2px; height:22px; background:color-mix(in srgb, var(--ncal-outline) 35%, transparent); }
+.ncal-mascot { position:absolute; top:166px; right:44px; width:290px; height:290px; object-fit:contain; z-index:5; filter:drop-shadow(0 10px 0 color-mix(in srgb, #000 25%, transparent)); }
+.ncal-card { position:absolute; top:466px; left:60px; right:60px; z-index:4; padding:26px 22px 22px; border-radius:40px; background:var(--ncal-paper); color:var(--ncal-ink); border:6px solid var(--ncal-outline); box-shadow:0 12px 0 color-mix(in srgb, #000 28%, transparent); }
+.ncal-card .ncal-grid { margin:0; }
+.ncal-card .ncal-weekday { font-family:'Fredoka',sans-serif; font-size:22px; }
+.ncal-card .ncal-day { font-family:'Fredoka',sans-serif; font-weight:600; border-radius:18px; }
+.ncal-card .ncal-legend,.ncal-card .ncal-notes,.ncal-card .ncal-source { padding-left:6px; padding-right:6px; }

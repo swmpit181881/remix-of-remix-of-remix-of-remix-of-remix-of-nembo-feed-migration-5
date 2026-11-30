@@ -38,3 +38,19 @@ export function calendarDays(month: number) {
   return Array.from({ length: 42 }, (_, i) => i >= offset && i < offset + count ? i - offset + 1 : null);
 }
 export function calendarSlideMonth(slide: number) { return slide >= 66 && slide <= 77 ? slide - 65 : null; }
+
+/** Zodiac shown on each month slide: the sign that covers most of that month. */
+export const CALENDAR_ZODIAC = [
+  { name: 'Capricorn', symbol: '♑', range: '22 Des – 19 Jan' },
+  { name: 'Aquarius', symbol: '♒', range: '20 Jan – 18 Feb' },
+  { name: 'Pisces', symbol: '♓', range: '19 Feb – 20 Mar' },
+  { name: 'Aries', symbol: '♈', range: '21 Mar – 19 Apr' },
+  { name: 'Taurus', symbol: '♉', range: '20 Apr – 20 Mei' },
+  { name: 'Gemini', symbol: '♊', range: '21 Mei – 20 Jun' },
+  { name: 'Cancer', symbol: '♋', range: '21 Jun – 22 Jul' },
+  { name: 'Leo', symbol: '♌', range: '23 Jul – 22 Agu' },
+  { name: 'Virgo', symbol: '♍', range: '23 Agu – 22 Sep' },
+  { name: 'Libra', symbol: '♎', range: '23 Sep – 22 Okt' },
+  { name: 'Scorpio', symbol: '♏', range: '23 Okt – 21 Nov' },
+  { name: 'Sagittarius', symbol: '♐', range: '22 Nov – 21 Des' },
+] as const;

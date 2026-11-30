@@ -1,7 +1,8 @@
 """Shared look for GGS print forms: fonts, colours and the MOU-style header/footer."""
+import os
 import subprocess
 from pathlib import Path
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for _n, _q in [('Body', 'DejaVu Sans'), ('Bold', 'DejaVu Sans:bold'),
                ('SerifBold', 'DejaVu Serif:bold'), ('SerifItalic', 'DejaVu Serif:italic')]:
     pdfmetrics.registerFont(TTFont(_n, subprocess.check_output(['fc-match', '-f', '%{file}', _q], text=True).strip()))
-W, H = A4
+W, H = landscape(A4) if os.environ.get('GGS_LANDSCAPE') else A4  # set before importing
 M = 54
 CW = W - 2 * M
 INK = HexColor('#2B2329'); PINK = HexColor('#A51750'); DEEP = HexColor('#5B0C30'); GOLD = HexColor('#C09440')

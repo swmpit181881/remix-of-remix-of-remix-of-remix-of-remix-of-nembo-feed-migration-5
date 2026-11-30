@@ -40,3 +40,4 @@ use the editor.
 - Customer arrival register (buku tamu) lives on /buku-tamu-ggs, built by `scripts/mou-ggs/build_buku_tamu.py`; why: same print-form pattern as kasbon.
 - GGS SOP handbook lives on /sop-ggs, built by `scripts/mou-ggs/build_sop.py` (auto-paginated, page images page-N.png); why: same print-form pattern.
 - Employee absence register lives on /izin-ggs, built by `scripts/mou-ggs/build_izin.py`; why: same print-form pattern.
+- GGS print forms can be A4 landscape by setting GGS_LANDSCAPE=1 before importing ggs_doc (as build_pemasukan.py does); the route's image width/height must then be swapped; why: the shared header/footer reads page size from ggs_doc.

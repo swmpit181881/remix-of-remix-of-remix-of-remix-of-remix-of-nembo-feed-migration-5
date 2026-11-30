@@ -38,3 +38,6 @@
 - [x] Tambah halaman /izin-ggs: daftar izin tidak masuk karyawan dengan unduh PDF A4.
 - [x] Samakan semua PDF unduhan dengan pratinjau dan pastikan penuh A4 (21 x 29,7 cm).
 - [x] Tambah halaman /pemasukan-ggs: daftar pemasukan harian dengan unduh PDF A4; pratinjau, hasil cetak, dan unduhan sudah diperiksa.
+- [x] Daftar pemasukan jadi A4 landscape.
+- [x] Hapus kolom Tanggal di tabel pemasukan (sudah ada Hari/Tanggal di atas).
+- [x] Tambah kolom detail pemasukan: pelanggan, harga, diskon, jumlah bayar, keterangan.

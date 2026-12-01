@@ -97,7 +97,7 @@ def b_parties(c, y):
     y = field(c, y, 'Nama Usaha', value='GGS Ganteng Geulis Studio')
     y = field(c, y, 'Alamat', lines=2)
     y -= 8
-    y = party(c, y, P2, 'Karyawan')
+    y = party(c, y, P2, 'Karyawan GGS Beauty')
     y = field(c, y, 'Nama')
     y = field(c, y, 'Jabatan')
     y = field(c, y, 'No. KTP')
@@ -152,7 +152,7 @@ def p9(c, y):
                    'yang mempunyai kekuatan hukum yang sama, dan berlaku sejak ditandatangani.', gap=16)
     y = para(c, y, 'Tempat, tanggal : ______________________________', gap=22)
     lx, rx = M + CW * .22, W - M - CW * .22
-    for x, a, b in [(lx, P1, 'Pemilik Usaha'), (rx, P2, 'Karyawan')]:
+    for x, a, b in [(lx, P1, 'Pemilik Usaha'), (rx, P2, 'Karyawan GGS Beauty')]:
         c.setFillColor(PINK); c.setFont('Bold', 10); c.drawCentredString(x, y - 10, a)
         c.setFillColor(MUTED); c.setFont('Body', 8.5); c.drawCentredString(x, y - 24, b)
     c.setStrokeColor(GOLD); c.setLineWidth(.6); c.setDash(2, 2)
@@ -176,7 +176,7 @@ BLOCKS = [  # (pasal number or None, draw function)
     (None, b_title),
     (None, b_parties),
     (1, pasal(1, 'Pekerjaan', numbered(
-        f'{P2} bekerja sebagai karyawan di Barbershop &amp; Salon GGS Ganteng Geulis Studio dengan jabatan sebagaimana tercantum di atas.',
+        f'{P2} bekerja sebagai karyawan GGS Beauty di GGS Ganteng Geulis Studio dengan jabatan sebagaimana tercantum di atas.',
         f'{P2} wajib melayani pelanggan dengan baik dan mematuhi peraturan yang berlaku.'))),
     (2, pasal(2, 'Jam Kerja', numbered(
         'Jam masuk: pukul 09.00–21.00 WIB.',

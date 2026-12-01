@@ -127,8 +127,8 @@ def p5(c, y):
     y = rows(c, y, [('Pemilik Usaha', '__________ %'), ('Kapster', '__________ %')])
     y = item(c, y, '3.', 'Pembagian hasil dilakukan secara terbuka dan jelas.')
     y = item(c, y, '4.', 'Ketentuan gaji Admin adalah sebagai berikut:', gap=3)
-    y = rows(c, y, [('Gaji pokok', 'Rp1.300.000'), ('Uang insentif', 'Rp200.000'),
-                    ('Uang makan', 'Rp25.000 per hari (masuk kerja)')])
+    y = rows(c, y, [('Gaji pokok', 'Rp ____________________'), ('Uang insentif', 'Rp ____________________'),
+                    ('Uang makan', 'Rp ______________ per hari (masuk kerja)')])
     return y + 3
 
 

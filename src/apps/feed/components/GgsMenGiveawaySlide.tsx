@@ -11,7 +11,7 @@ export function GgsMenGiveawaySlide({ exportRef }: { exportRef?: RefObject<HTMLE
         ref={exportRef as RefObject<HTMLDivElement | null>}
         className="ggmg-root"
         role="img"
-        aria-label="GGS Barber Hairstudio — Give Away hari ke-5. Kapster GGS mengangkat lima jari. Cek caption untuk cara ikut."
+        aria-label="GGS Barber Hairstudio — Give Away hari ke-5. Karyawan GGS mengangkat lima jari. Cek caption untuk cara ikut."
       >
         <img className="ggmg-photo" src={giveawayPhoto.url} alt="" width={2880} height={3840} />
         <span className="ggmg-wash" aria-hidden="true" />

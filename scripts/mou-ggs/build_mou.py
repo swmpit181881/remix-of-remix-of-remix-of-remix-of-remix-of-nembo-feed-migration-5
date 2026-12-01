@@ -122,9 +122,9 @@ def numbered(*texts):
 
 
 def p5(c, y):
-    y = item(c, y, '1.', 'Penghasilan Kapster menggunakan sistem bagi hasil, sedangkan penghasilan Admin menggunakan sistem gaji.')
+    y = item(c, y, '1.', 'Penghasilan Karyawan menggunakan sistem bagi hasil, sedangkan penghasilan Admin menggunakan sistem gaji.')
     y = item(c, y, '2.', 'Pembagian hasil ditetapkan sebagai berikut:', gap=3)
-    y = rows(c, y, [('Pemilik Usaha', '__________ %'), ('Kapster', '__________ %')])
+    y = rows(c, y, [('Pemilik Usaha', '__________ %'), ('Karyawan', '__________ %')])
     y = item(c, y, '3.', 'Pembagian hasil dilakukan secara terbuka dan jelas.')
     y = item(c, y, '4.', 'Ketentuan gaji Admin adalah sebagai berikut:', gap=3)
     y = rows(c, y, [('Gaji pokok', 'Rp ____________________'), ('Uang insentif', 'Rp ____________________'),
@@ -179,8 +179,8 @@ BLOCKS = [  # (pasal number or None, draw function)
         f'{P2} bekerja sebagai karyawan di Barbershop &amp; Salon GGS Ganteng Geulis Studio dengan jabatan sebagaimana tercantum di atas.',
         f'{P2} wajib melayani pelanggan dengan baik dan mematuhi peraturan yang berlaku.'))),
     (2, pasal(2, 'Jam Kerja', numbered(
-        'Senin sampai dengan Kamis: pukul 10.00–22.00 WIB.',
-        'Jumat sampai dengan Minggu: pukul 08.00–23.00 WIB, disesuaikan dengan jadwal piket masing-masing.',
+        'Jam masuk: pukul 09.00–21.00 WIB.',
+        'Jam kerja disesuaikan dengan jadwal piket masing-masing.',
         f'{P2} wajib hadir tepat waktu sesuai dengan jadwal.'))),
     (3, pasal(3, 'Libur', numbered(
         f'{P2} berhak atas libur 1 (satu) hari dalam 1 (satu) minggu.',
@@ -252,7 +252,7 @@ for i, h in enumerate(heights):
 pages.append(cur)
 
 c = canvas.Canvas(OUT, pagesize=A4)
-c.setTitle('MOU GGS — Perjanjian Kerja Kapster / Karyawan'); c.setAuthor('GGS Ganteng Geulis Studio')
+c.setTitle('MOU GGS — Perjanjian Kerja Karyawan'); c.setAuthor('GGS Ganteng Geulis Studio')
 for n, idxs in enumerate(pages, 1):
     nums = [BLOCKS[i][0] for i in idxs if BLOCKS[i][0]]
     label = f'Pasal {nums[0]}–{nums[-1]}' if len(nums) > 1 else f'Pasal {nums[0]}'

@@ -20,6 +20,13 @@ class MouPayrollTest(unittest.TestCase):
             self.assertNotIn(old_amount, payroll)
         self.assertEqual(len(reader.pages), 4)
 
+    def test_employee_is_called_karyawan_not_kapster(self):
+        pdf = Path(__file__).resolve().parents[2] / 'public/downloads/mou-ggs-a4.pdf'
+        text = '\n'.join(page.extract_text() for page in PdfReader(pdf).pages).lower()
+        self.assertNotIn('kapster', text)
+        self.assertIn('penghasilan karyawan menggunakan sistem bagi hasil', text)
+        self.assertIn('karyawan', text)
+
 
 if __name__ == '__main__':
     unittest.main()

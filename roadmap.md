@@ -61,3 +61,7 @@
 
 - [x] Slide 78: kontak & layanan NEMPO — layout diperiksa, maskot dirapikan, PNG unduhan dibuat dan cocok dengan pratinjau.
 - [x] Slide 78: tampilkan karakter utuh di atas kartu layanan, periksa ponsel/komputer, dan perbarui PNG unduhan.
+
+- [x] Ganti sebutan "Kapster" jadi "Karyawan" di MOU, daftar pemasukan, dan slide feed; buat ulang PDF + gambar pratinjau.
+- [ ] Tunggu jawaban pengguna: apakah MOU perlu dipecah jadi versi GGS Beauty (cewek) dan versi barbershop (cowok).
+- [x] MOU GGS: jam masuk jadi 09.00–21.00 WIB, lalu buat ulang PDF + gambar pratinjau.

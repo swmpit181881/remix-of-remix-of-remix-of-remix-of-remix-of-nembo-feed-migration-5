@@ -7,7 +7,7 @@ from reportlab.pdfgen import canvas
 from ggs_doc import *  # noqa: F401,F403
 
 ROWS, ROW_H, HEAD_H, TOT_H = 13, 19, 24, 22
-COLS = [('No.', 24), ('Pelanggan', 80), ('No. WA', 80), ('Layanan', 95), ('Kapster', 66), ('Harga (Rp)', 64),
+COLS = [('No.', 24), ('Pelanggan', 80), ('No. WA', 80), ('Layanan', 95), ('Karyawan', 66), ('Harga (Rp)', 64),
         ('Diskon (Rp)', 54), ('Metode Bayar', 124), ('Jumlah Bayar', 72), ('Keterangan', 75)]
 PAY = 7  # index of the payment-method column
 SX = M + sum(w for _, w in COLS[:PAY])
